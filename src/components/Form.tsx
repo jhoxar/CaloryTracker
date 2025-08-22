@@ -1,7 +1,14 @@
 import { categories } from "../data/data"
+import { useState } from "react"
 
 
 export default function Form() {
+
+    const [activity, setActivity] = useState({
+        category: 1,
+        name: 'Parkour',
+        calories: 0
+    })
   return (
     <form className="space-y-6">
   {/* Categoria */}
@@ -10,6 +17,7 @@ export default function Form() {
       Categoría
     </label>
     <select
+      value={activity.category}
       id="category"
       name="category"
       className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-lime-500 focus:ring focus:ring-lime-200 focus:outline-none"
@@ -24,11 +32,12 @@ export default function Form() {
 
   {/* Actividad */}
   <div>
-    <label htmlFor="activity" className="block text-lg font-bold text-gray-700 mb-1">
+    <label htmlFor="name" className="block text-lg font-bold text-gray-700 mb-1">
       Actividad
     </label>
     <input
-      id="activity"
+      value={activity.name}
+      id="name"
       type="text"
       placeholder="Ej: Jugo de naranja o Levantar pesas"
       className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-lime-500 focus:ring focus:ring-lime-200 focus:outline-none"
@@ -41,6 +50,7 @@ export default function Form() {
       Calorías
     </label>
     <input
+      value = {activity.calories}
       id="calories"
       type="number"
       placeholder="Ej: 500 o 300"

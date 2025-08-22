@@ -12,7 +12,7 @@ function App() {
   </div>
 </header>
 
-<section className="bg-lime-50 py-6">
+<section className="bg-lime-500 py-6">
   <div className="max-w-4xl mx-auto px-4">
     <div className="bg-white rounded-2xl shadow p-6">
       <Form />
