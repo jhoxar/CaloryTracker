@@ -1,5 +1,8 @@
 import { categories } from "../data/data"
-import { act, useState } from "react"
+import { useState} from "react"
+import type { ChangeEvent } from "react"
+
+
 
 
 export default function Form() {
@@ -11,10 +14,10 @@ export default function Form() {
     })
 
 
-    const handleChange = (e)=>{
+    const handleChange = (e:ChangeEvent<HTMLSelectElement> | ChangeEvent<HTMLInputElement>)=>{
        setActivity({
         ...activity,
-        [e.target.id]: [e.target.value]
+        [e.target.id]: e.target.value
        })
     }
 
