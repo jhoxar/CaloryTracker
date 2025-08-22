@@ -1,6 +1,62 @@
+import { categories } from "../data/data"
+
 
 export default function Form() {
   return (
-    <div>Form</div>
+    <form className="space-y-6">
+  {/* Categoria */}
+  <div>
+    <label htmlFor="category" className="block text-lg font-bold text-gray-700 mb-1">
+      Categoría
+    </label>
+    <select
+      id="category"
+      name="category"
+      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-lime-500 focus:ring focus:ring-lime-200 focus:outline-none"
+    >
+      {categories.map(category => (
+        <option key={category.id} value={category.id}>
+          {category.name}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  {/* Actividad */}
+  <div>
+    <label htmlFor="activity" className="block text-lg font-bold text-gray-700 mb-1">
+      Actividad
+    </label>
+    <input
+      id="activity"
+      type="text"
+      placeholder="Ej: Jugo de naranja o Levantar pesas"
+      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-lime-500 focus:ring focus:ring-lime-200 focus:outline-none"
+    />
+  </div>
+
+  {/* Calorías */}
+  <div>
+    <label htmlFor="calories" className="block text-lg font-bold text-gray-700 mb-1">
+      Calorías
+    </label>
+    <input
+      id="calories"
+      type="number"
+      placeholder="Ej: 500 o 300"
+      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-lime-500 focus:ring focus:ring-lime-200 focus:outline-none"
+    />
+  </div>
+
+  {/* Botón */}
+  <div>
+    <input
+      type="submit"
+      value="Guardar comida"
+      className="w-full text-lg bg-lime-600 text-white font-semibold rounded-xl py-3 px-6 cursor-pointer hover:bg-lime-700 transition"
+    />
+  </div>
+</form>
+
   )
 }
